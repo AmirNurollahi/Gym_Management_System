@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="IronPulse — Gym Management System for members, memberships, attendance and payments."
+    />
+    <title>IronPulse — Gym Management System</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      /* Apply the saved theme before first paint to avoid a flash of the wrong theme. */
+      (function () {
+        try {
+          var saved = JSON.parse(
+            localStorage.getItem("gms_settings") || "{}"
+          ).theme;
+          var theme =
+            saved ||
+            (window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          /* storage unavailable: keep default theme */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- ===== Sidebar Navigation ===== -->
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <span class="brand-logo" data-icon="dumbbell"></span>
+          <div class="brand-text">
+            <strong>IronPulse</strong>
+            <small>Gym Management</small>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <span class="nav-section">Main</span>
+          <a href="#/dashboard" class="nav-link" data-route="dashboard"
+            ><span class="nav-icon" data-icon="dashboard"></span
+            ><span>Dashboard</span></a
+          >
+          <a href="#/members" class="nav-link" data-route="members"
+            ><span class="nav-icon" data-icon="users"></span
+            ><span>Members</span></a
+          >
+          <a href="#/memberships" class="nav-link" data-route="memberships"
+            ><span class="nav-icon" data-icon="card"></span
+            ><span>Memberships</span></a
+          >
+          <span class="nav-section">Operations</span>
+          <a href="#/attendance" class="nav-link" data-route="attendance"
+            ><span class="nav-icon" data-icon="calendarCheck"></span
+            ><span>Attendance</span></a
+          >
+          <a href="#/payments" class="nav-link" data-route="payments"
+            ><span class="nav-icon" data-icon="dollar"></span
+            ><span>Payments</span></a
+          >
+          <a href="#/reports" class="nav-link" data-route="reports"
+            ><span class="nav-icon" data-icon="barChart"></span
+            ><span>Reports</span></a
+          >
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="nav-section">Data</span>
+          <button
+            type="button"
+            class="nav-link nav-button"
+            data-action="load-demo"
+          >
+            <span class="nav-icon" data-icon="database"></span
+            ><span>Load Demo Data</span>
+          </button>
+          <button
+            type="button"
+            class="nav-link nav-button danger"
+            data-action="reset-data"
+          >
+            <span class="nav-icon" data-icon="refresh"></span
+            ><span>Reset All Data</span>
+          </button>
+          <p class="sidebar-note">
+            Data is saved automatically in this browser.
+          </p>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- ===== Main Area ===== -->
+      <div class="main">
+        <header class="topbar">
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-title">
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle"></p>
+          </div>
+          <div class="topbar-actions">
+            <span class="today-chip" id="todayChip"></span>
+            <button
+              type="button"
+              class="icon-btn theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle light and dark theme"
+            ></button>
+          </div>
+        </header>
+
+        <main class="content" id="view" tabindex="-1" aria-live="polite"></main>
+      </div>
+    </div>
+
+    <!-- Overlay roots -->
+    <div id="modalRoot"></div>
+    <div id="dialogRoot"></div>
+    <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
